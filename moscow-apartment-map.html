@@ -582,6 +582,21 @@
           <a href="https://www.dsk1.ru/1-izmajlovskij" target="_blank" rel="noopener">Официальные фото</a>
         </article>
         <article class="complex">
+          <div class="complex-top"><strong>Амурский парк</strong><span>Черкизовская / Локомотив</span></div>
+          <p>Практичный ПИК рядом с метро и МЦК: проще по архитектуре, зато сильная транспортная связка и больше шансов найти метраж в бюджете. Смотреть корпуса, шум и качество отделки.</p>
+          <a href="https://www.novostroy.ru/buildings/amurskiy-park/" target="_blank" rel="noopener">Фото и цены</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Квартал Метроном</strong><span>Метрогородок</span></div>
+          <p>Брусника, более интересная архитектура и продуманная среда: керамогранит, террасы, соседский центр. По бюджету 35+ м² выглядит на грани, но стоит мониторить.</p>
+          <a href="https://zhk-kvartal-metronom-i.cian.ru/" target="_blank" rel="noopener">Фото комплекса</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Руставели 14</strong><span>Бутырская / Фонвизинская</span></div>
+          <p>Северный ПИК ближе к центру: метро рядом, хорошая аренда, но сдача части корпусов позже и 35+ м² около верхней границы бюджета. Проверять сроки и корпус.</p>
+          <a href="https://www.novostroy-m.ru/baza/jk_na_rustaveli_14" target="_blank" rel="noopener">Фото и цены</a>
+        </article>
+        <article class="complex">
           <div class="complex-top"><strong>Level Селигерская</strong><span>Селигерская</span></div>
           <p>Высотный Level-формат: контрастные темные и светлые фасады, алюминиевые кассеты, компактные дворы. Хорош для северного расширения, не для Ботсада пешком.</p>
           <a href="https://level-seligerskaya.novopoisk.msk.ru/" target="_blank" rel="noopener">Фото комплекса</a>
@@ -643,6 +658,9 @@
       { name: "Отрадное", note: "больше шансов до 20 млн", lat: 55.8633, lon: 37.6047, type: "similar", dx: -70, dy: -18 },
       { name: "Преображение", note: "Бульвар Рокоссовского / Богородское", lat: 55.8140, lon: 37.7342, type: "invest", dx: 12, dy: 2 },
       { name: "1-й Измайловский", note: "Черкизовская / Измайлово", lat: 55.8038, lon: 37.7448, type: "invest", dx: 12, dy: 22 },
+      { name: "Амурский парк", note: "Черкизовская / Локомотив", lat: 55.8048, lon: 37.7560, type: "invest", dx: 12, dy: 44 },
+      { name: "Квартал Метроном", note: "Метрогородок / Тагильская", lat: 55.8177, lon: 37.7406, type: "invest", dx: 12, dy: -28 },
+      { name: "Руставели 14", note: "Бутырская / Фонвизинская", lat: 55.8128, lon: 37.5879, type: "similar", dx: -124, dy: 24 },
       { name: "Преображенская ветка", note: "искать точечно, новостроек меньше", lat: 55.7963, lon: 37.7151, type: "invest", dx: 12, dy: -12 },
       { name: "Level Нижегородская", note: "Нижегородская, транспортный узел", lat: 55.7321, lon: 37.7283, type: "invest", dx: 12, dy: -14 },
       { name: "Лефортово Парк / Level", note: "Лефортово-Авиамоторная", lat: 55.7644, lon: 37.7054, type: "invest", dx: 12, dy: 16 },
@@ -667,6 +685,27 @@
       invest: "#a46a13",
       risk: "#a83f36"
     };
+
+    const avitoQueries = {
+      "Ботанический сад": "жк ботанический сад квартира",
+      "Преображенская ветка": "новостройка Преображенская площадь квартира",
+      "Лефортово Парк / Level": "жк Лефортово Парк Level квартира"
+    };
+
+    function avitoUrl(point) {
+      const filter = "ASgBAQECAkSSA8YQqt8VAgFAyggk_liAWQJFxpoMGHsiZnJvbSI6MCwidG8iOjIzMDAwMDAwfcqQFBd7ImZyb20iOjIwMTUsInRvIjpudWxsfQ";
+      const map = {
+        searchArea: {
+          latBottom: point.lat - 0.008,
+          latTop: point.lat + 0.008,
+          lonLeft: point.lon - 0.022,
+          lonRight: point.lon + 0.022
+        },
+        zoom: 16
+      };
+      const mapParam = btoa(JSON.stringify(map));
+      return `https://www.avito.ru/moskva/kvartiry/prodam/on-map-ASgBAgICAkSSA8YQqt8VAg?f=${filter}&localPriority=0&map=${encodeURIComponent(mapParam)}`;
+    }
 
     function initRealMap() {
       if (!window.L) {
@@ -700,6 +739,8 @@
           <strong class="popup-title">${point.name}</strong>
           <span class="popup-note">${point.note}</span><br>
           <a href="https://yandex.ru/maps/?ll=${point.lon},${point.lat}&z=15" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+          <br>
+          <a href="${avitoUrl(point)}" target="_blank" rel="noopener">Искать на Авито по карте</a>
         `);
       }
 

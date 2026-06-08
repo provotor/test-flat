@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта районов и ЖК для покупки квартиры</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18202a;
+      --muted: #5d6875;
+      --line: #d8dee6;
+      --soft: #f4f6f8;
+      --green: #207a5f;
+      --blue: #2266a8;
+      --amber: #a46a13;
+      --red: #a83f36;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: 760px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 300px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .map-wrap {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fbfcfd 0%, #eef3f6 100%);
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .river {
+      fill: none;
+      stroke: #8bbbd7;
+      stroke-width: 8;
+      stroke-linecap: round;
+      opacity: 0.72;
+    }
+
+    .road {
+      fill: none;
+      stroke: #c9d0d8;
+      stroke-width: 3;
+      stroke-dasharray: 7 8;
+      opacity: 0.9;
+    }
+
+    .axis-label {
+      fill: #8994a2;
+      font-size: 12px;
+    }
+
+    .point-label {
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--ink);
+      paint-order: stroke;
+      stroke: #fff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    .point-note {
+      font-size: 11px;
+      fill: var(--muted);
+      paint-order: stroke;
+      stroke: #fff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+
+    .marker {
+      stroke: #fff;
+      stroke-width: 3;
+      cursor: pointer;
+    }
+
+    .marker:hover {
+      stroke: #111;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      margin: 0 0 6px;
+      letter-spacing: 0;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .complexes {
+      margin-top: 22px;
+    }
+
+    .complexes > h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .complex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .complex {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .complex-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .complex-top strong {
+      font-size: 15px;
+    }
+
+    .complex-top span {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .complex p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    a {
+      color: #165c9d;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      header {
+        display: block;
+      }
+
+      .legend {
+        justify-content: flex-start;
+        margin-top: 12px;
+        min-width: 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .complex-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Районы и ЖК вокруг Ботанического сада</h1>
+        <p class="subtitle">Схема северо-востока и востока Москвы под критерии: до 23 млн, дом 2015+, 35+ м², метро до 20 минут пешком, долгосрочная ликвидность и прописка.</p>
+      </div>
+      <div class="legend" aria-label="Легенда">
+        <span class="chip"><span class="dot" style="background: var(--green)"></span>Основной фокус</span>
+        <span class="chip"><span class="dot" style="background: var(--blue)"></span>Похожие районы</span>
+        <span class="chip"><span class="dot" style="background: var(--amber)"></span>Инвест-альтернатива</span>
+        <span class="chip"><span class="dot" style="background: var(--red)"></span>Дорого / осторожно</span>
+      </div>
+    </header>
+
+    <section class="map-wrap">
+      <svg id="map" viewBox="0 0 1060 700" role="img" aria-label="Карта-схема районов Москвы">
+        <rect x="0" y="0" width="1060" height="700" fill="url(#bg)"></rect>
+        <defs>
+          <radialGradient id="bg" cx="46%" cy="35%" r="80%">
+            <stop offset="0%" stop-color="#ffffff"></stop>
+            <stop offset="100%" stop-color="#edf2f5"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="505" cy="390" r="245" fill="none" stroke="#e4e8ed" stroke-width="24" opacity="0.9"></circle>
+        <circle cx="505" cy="390" r="118" fill="none" stroke="#e4e8ed" stroke-width="12" opacity="0.72"></circle>
+        <path class="river" d="M110,520 C245,488 310,548 405,510 C495,474 525,410 620,418 C720,426 772,352 900,365"></path>
+        <path class="road" d="M160,120 C250,205 338,250 440,294 C568,350 680,404 845,520"></path>
+        <path class="road" d="M530,94 C548,210 560,320 590,428 C620,540 688,590 770,650"></path>
+        <text x="48" y="42" class="axis-label">Север</text>
+        <text x="938" y="660" class="axis-label">Юго-восток</text>
+        <g id="points"></g>
+      </svg>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Ядро поиска</h2>
+        <p>Green Park, LIFE, Silver и Союз дают самую прямую связь с Ботаническим садом. При 23 млн появляются шансы на небольшие лоты в LIFE/Silver, но Green Park остается самым реалистичным.</p>
+      </article>
+      <article class="card">
+        <h2>Расширение</h2>
+        <p>Владыкино, Окружная, Верхние Лихоборы и Отрадное сохраняют северную логику, но обычно дают больше шансов по цене и метражу.</p>
+      </article>
+      <article class="card">
+        <h2>Инвестиционная ветка</h2>
+        <p>Бульвар Рокоссовского, Черкизовская, Преображенская, Нижегородская, Текстильщики и Лефортово стоит смотреть, если важнее ликвидность транспортного узла.</p>
+      </article>
+    </section>
+
+    <section class="complexes" aria-label="Как выглядят ЖК">
+      <h2>Как Выглядят ЖК</h2>
+      <div class="complex-grid">
+        <article class="complex">
+          <div class="complex-top"><strong>Green Park</strong><span>Ботсад / Останкино</span></div>
+          <p>Современный массовый квартал ПИК: простые светлые башни и секции, дворы без машин, типовое благоустройство. Не премиум, зато самый рабочий под бюджет.</p>
+          <a href="https://www.cian.ru/kupit-kvartiru-zhiloy-kompleks-green-park-7817/" target="_blank" rel="noopener">Фото и лоты</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>LIFE-Ботсад</strong><span>Ботсад / Свиблово</span></div>
+          <p>Более зрелый городской проект: высокие корпуса, аккуратные дворы, рядом Яуза и Ботсад. Выглядит солиднее Green Park, но бюджет проходит редко.</p>
+          <a href="https://www.cian.ru/kupit-kvartiru-zhiloy-kompleks-lifebotanicheskiy-sad-7183/" target="_blank" rel="noopener">Фото и лоты</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Silver</strong><span>Свиблово</span></div>
+          <p>Бизнес-класс с более выразительной архитектурой и плотной городской посадкой. Снаружи выглядит дороже, но нужно жестко отделять квартиры от апартаментов.</p>
+          <a href="https://zhk-silver-i.cian.ru/" target="_blank" rel="noopener">Фото комплекса</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Союз</strong><span>Ростокино</span></div>
+          <p>Самый дорогой визуально в ботсадовском кластере: премиальная подача, новая архитектура, близко к метро. Скорее ориентир качества, чем бюджетный кандидат.</p>
+          <a href="https://www.vsngroup.ru/novostroiki/souz/" target="_blank" rel="noopener">Фото и цены</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Преображение</strong><span>Богородское</span></div>
+          <p>Крупный квартал комфорт-класса с графичными фасадами и цветными акцентами. По ощущениям больше “жилой район”, чем премиальный объект.</p>
+          <a href="https://preobrazhenie.comfortclass.ru/" target="_blank" rel="noopener">Фото комплекса</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>1-й Измайловский</strong><span>Черкизовская / Измайлово</span></div>
+          <p>Новый квартал с монолитными домами, двором без машин и фасадами с керамической плиткой. Визуально свежее многих комфорт-проектов, плюс парковая история.</p>
+          <a href="https://www.dsk1.ru/1-izmajlovskij" target="_blank" rel="noopener">Официальные фото</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Level Селигерская</strong><span>Селигерская</span></div>
+          <p>Высотный Level-формат: контрастные темные и светлые фасады, алюминиевые кассеты, компактные дворы. Хорош для северного расширения, не для Ботсада пешком.</p>
+          <a href="https://level-seligerskaya.novopoisk.msk.ru/" target="_blank" rel="noopener">Фото комплекса</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Level Нижегородская</strong><span>Нижегородская</span></div>
+          <p>Плотная высотная городская застройка около мощного транспортного узла. Современно, но окружение жестче: дороги, промзоны, шум.</p>
+          <a href="https://zhk-level-nizhegorodskaya-i.cian.ru/hod-stroitelstva/" target="_blank" rel="noopener">Ход строительства</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Voice Towers</strong><span>Текстильщики</span></div>
+          <p>Башенный бизнес-класс с закрытым двором-парком, лобби и коммерцией. Эффектнее обычного комфорта, но район скорее инвестиционный, чем зеленый.</p>
+          <a href="https://voice-towers.comfortclass.ru/" target="_blank" rel="noopener">Фото комплекса</a>
+        </article>
+        <article class="complex">
+          <div class="complex-top"><strong>Адмирал</strong><span>Печатники</span></div>
+          <p>Бизнес-класс в зоне редевелопмента Южного порта: светлые фасады, стилобат, двор без машин. Визуально амбициозный, ставка на будущее района.</p>
+          <a href="https://admiralzhk.ru/" target="_blank" rel="noopener">Официальные фото</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const points = [
+      { name: "Green Park", note: "лучше всего под бюджет", lat: 55.8505, lon: 37.6277, type: "focus", dx: 12, dy: -16 },
+      { name: "LIFE-Ботсад", note: "качественно, дорого", lat: 55.8528, lon: 37.6388, type: "focus", dx: 12, dy: 20 },
+      { name: "Silver", note: "проверять статус: квартира/апарт", lat: 55.8480, lon: 37.6470, type: "risk", dx: 12, dy: -12 },
+      { name: "Союз", note: "премиум, бюджет не сходится", lat: 55.8375, lon: 37.6472, type: "risk", dx: 12, dy: 18 },
+      { name: "Ботанический сад", note: "метро + МЦК", lat: 55.8456, lon: 37.6383, type: "focus", dx: -128, dy: 4 },
+      { name: "Свиблово", note: "зеленая альтернатива", lat: 55.8552, lon: 37.6535, type: "similar", dx: 12, dy: 6 },
+      { name: "Владыкино", note: "МЦК, метро, дешевле Ботсада", lat: 55.8473, lon: 37.5898, type: "similar", dx: -168, dy: -12 },
+      { name: "Окружная", note: "МЦК + МЦД", lat: 55.8475, lon: 37.5717, type: "similar", dx: -144, dy: 18 },
+      { name: "Верхние Лихоборы", note: "северное расширение", lat: 55.8566, lon: 37.5610, type: "similar", dx: -168, dy: -10 },
+      { name: "Отрадное", note: "больше шансов до 20 млн", lat: 55.8633, lon: 37.6047, type: "similar", dx: -70, dy: -18 },
+      { name: "Преображение", note: "Бульвар Рокоссовского / Богородское", lat: 55.8140, lon: 37.7342, type: "invest", dx: 12, dy: 2 },
+      { name: "1-й Измайловский", note: "Черкизовская / Измайлово", lat: 55.8038, lon: 37.7448, type: "invest", dx: 12, dy: 22 },
+      { name: "Преображенская ветка", note: "искать точечно, новостроек меньше", lat: 55.7963, lon: 37.7151, type: "invest", dx: 12, dy: -12 },
+      { name: "Level Нижегородская", note: "Нижегородская, транспортный узел", lat: 55.7321, lon: 37.7283, type: "invest", dx: 12, dy: -14 },
+      { name: "Лефортово Парк / Level", note: "Лефортово-Авиамоторная", lat: 55.7644, lon: 37.7054, type: "invest", dx: 12, dy: 16 },
+      { name: "Voice Towers", note: "Текстильщики / Новохохловская", lat: 55.7177, lon: 37.7310, type: "invest", dx: 12, dy: -14 },
+      { name: "Адмирал", note: "Печатники / Южный порт", lat: 55.6926, lon: 37.7284, type: "invest", dx: 12, dy: -14 }
+    ];
+
+    const bounds = {
+      minLon: 37.535,
+      maxLon: 37.775,
+      minLat: 55.715,
+      maxLat: 55.875
+    };
+
+    const colors = {
+      focus: "#207a5f",
+      similar: "#2266a8",
+      invest: "#a46a13",
+      risk: "#a83f36"
+    };
+
+    function project(point) {
+      const padX = 86;
+      const padY = 58;
+      const width = 1060 - padX * 2;
+      const height = 700 - padY * 2;
+      const x = padX + ((point.lon - bounds.minLon) / (bounds.maxLon - bounds.minLon)) * width;
+      const y = padY + ((bounds.maxLat - point.lat) / (bounds.maxLat - bounds.minLat)) * height;
+      return { x, y };
+    }
+
+    const group = document.getElementById("points");
+
+    for (const point of points) {
+      const { x, y } = project(point);
+      const link = document.createElementNS("http://www.w3.org/2000/svg", "a");
+      link.setAttributeNS("http://www.w3.org/1999/xlink", "href", `https://yandex.ru/maps/?ll=${point.lon},${point.lat}&z=15`);
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener");
+
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", x);
+      circle.setAttribute("cy", y);
+      circle.setAttribute("r", point.name === "Ботанический сад" ? 10 : 8);
+      circle.setAttribute("fill", colors[point.type]);
+      circle.setAttribute("class", "marker");
+
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      title.textContent = `${point.name}: ${point.note}`;
+      circle.appendChild(title);
+      link.appendChild(circle);
+      group.appendChild(link);
+
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", x + point.dx);
+      label.setAttribute("y", y + point.dy);
+      label.setAttribute("class", "point-label");
+      label.textContent = point.name;
+      group.appendChild(label);
+
+      const note = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      note.setAttribute("x", x + point.dx);
+      note.setAttribute("y", y + point.dy + 15);
+      note.setAttribute("class", "point-note");
+      note.textContent = point.note;
+      group.appendChild(note);
+    }
+  </script>
+</body>
+</html>

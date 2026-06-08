@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Карта ЖК для покупки квартиры в Москве</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  >
   <style>
     :root {
       color-scheme: light;
@@ -91,7 +96,222 @@
       background: linear-gradient(180deg, #fbfcfd 0%, #eef3f6 100%);
     }
 
-    svg {
+    .real-map {
+      height: 620px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: var(--soft);
+    }
+
+    .leaflet-container {
+      position: relative;
+      overflow: hidden;
+      outline-style: none;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .leaflet-pane,
+    .leaflet-tile,
+    .leaflet-marker-icon,
+    .leaflet-marker-shadow,
+    .leaflet-tile-container,
+    .leaflet-pane > svg,
+    .leaflet-pane > canvas,
+    .leaflet-zoom-box,
+    .leaflet-image-layer,
+    .leaflet-layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .leaflet-container img {
+      max-width: none;
+      max-height: none;
+    }
+
+    .leaflet-tile {
+      filter: inherit;
+      visibility: hidden;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .leaflet-tile-loaded {
+      visibility: inherit;
+    }
+
+    .leaflet-map-pane {
+      z-index: 400;
+    }
+
+    .leaflet-tile-pane {
+      z-index: 200;
+    }
+
+    .leaflet-overlay-pane {
+      z-index: 400;
+    }
+
+    .leaflet-shadow-pane {
+      z-index: 500;
+    }
+
+    .leaflet-marker-pane {
+      z-index: 600;
+    }
+
+    .leaflet-tooltip-pane {
+      z-index: 650;
+    }
+
+    .leaflet-popup-pane {
+      z-index: 700;
+    }
+
+    .leaflet-container svg {
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .leaflet-interactive {
+      cursor: pointer;
+    }
+
+    .custom-marker {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .custom-marker.focus {
+      background: var(--green);
+    }
+
+    .custom-marker.similar {
+      background: var(--blue);
+    }
+
+    .custom-marker.invest {
+      background: var(--amber);
+    }
+
+    .custom-marker.risk {
+      background: var(--red);
+    }
+
+    .leaflet-control {
+      position: relative;
+      z-index: 800;
+      pointer-events: auto;
+      float: left;
+      clear: both;
+    }
+
+    .leaflet-top,
+    .leaflet-bottom {
+      position: absolute;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .leaflet-top {
+      top: 0;
+    }
+
+    .leaflet-right {
+      right: 0;
+    }
+
+    .leaflet-bottom {
+      bottom: 0;
+    }
+
+    .leaflet-left {
+      left: 0;
+    }
+
+    .leaflet-control-zoom {
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 10px;
+      background: #fff;
+    }
+
+    .leaflet-control-zoom a {
+      display: block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      color: #18202a;
+      background: #fff;
+      border-bottom: 1px solid #d8dee6;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .leaflet-control-zoom a:last-child {
+      border-bottom: 0;
+    }
+
+    .leaflet-control-attribution {
+      margin: 0;
+      padding: 3px 6px;
+      background: rgba(255, 255, 255, 0.86);
+      color: #5d6875;
+      font-size: 11px;
+    }
+
+    .leaflet-popup {
+      position: absolute;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .leaflet-popup-content-wrapper {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
+      text-align: left;
+    }
+
+    .leaflet-popup-tip-container {
+      width: 40px;
+      height: 20px;
+      position: absolute;
+      left: 50%;
+      margin-left: -20px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .leaflet-popup-tip {
+      width: 16px;
+      height: 16px;
+      padding: 1px;
+      margin: -10px auto 0;
+      transform: rotate(45deg);
+      background: #fff;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .map-caption {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .map-wrap svg {
       width: 100%;
       height: auto;
       display: block;
@@ -232,6 +452,24 @@
       text-decoration: underline;
     }
 
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+    }
+
+    .popup-title {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .popup-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
     @media (max-width: 860px) {
       header {
         display: block;
@@ -249,6 +487,10 @@
 
       .complex-grid {
         grid-template-columns: 1fr;
+      }
+
+      .real-map {
+        height: 520px;
       }
     }
   </style>
@@ -268,7 +510,10 @@
       </div>
     </header>
 
-    <section class="map-wrap">
+    <p class="map-caption">Интерактивная карта OSM: точки кликабельны, цвета соответствуют стратегии поиска.</p>
+    <section id="real-map" class="real-map" aria-label="Интерактивная карта ЖК Москвы"></section>
+
+    <section class="map-wrap" aria-label="Обзорная схема">
       <svg id="map" viewBox="0 0 1060 700" role="img" aria-label="Карта-схема ЖК Москвы">
         <rect x="0" y="0" width="1060" height="700" fill="url(#bg)"></rect>
         <defs>
@@ -380,6 +625,10 @@
     </section>
   </main>
 
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
   <script>
     const points = [
       { name: "Green Park", note: "лучше всего под бюджет", lat: 55.8505, lon: 37.6277, type: "focus", dx: 12, dy: -16 },
@@ -419,6 +668,44 @@
       risk: "#a83f36"
     };
 
+    function initRealMap() {
+      if (!window.L) {
+        const mapNode = document.getElementById("real-map");
+        mapNode.innerHTML = "<p style='padding: 16px; color: #5d6875;'>Интерактивная карта не загрузилась: нужен доступ к CDN Leaflet и OSM-тайлам.</p>";
+        return;
+      }
+
+      const realMap = L.map("real-map", {
+        scrollWheelZoom: true
+      }).setView([55.779, 37.675], 11);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(realMap);
+
+      const markerLayer = L.featureGroup().addTo(realMap);
+
+      for (const point of points) {
+        const marker = L.marker([point.lat, point.lon], {
+          icon: L.divIcon({
+            className: `custom-marker ${point.type}`,
+            iconSize: [16, 16],
+            iconAnchor: [8, 8],
+            popupAnchor: [0, -8]
+          })
+        }).addTo(markerLayer);
+
+        marker.bindPopup(`
+          <strong class="popup-title">${point.name}</strong>
+          <span class="popup-note">${point.note}</span><br>
+          <a href="https://yandex.ru/maps/?ll=${point.lon},${point.lat}&z=15" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+        `);
+      }
+
+      realMap.fitBounds(markerLayer.getBounds().pad(0.12));
+    }
+
     function project(point) {
       const padX = 86;
       const padY = 58;
@@ -430,6 +717,8 @@
     }
 
     const group = document.getElementById("points");
+
+    initRealMap();
 
     for (const point of points) {
       const { x, y } = project(point);

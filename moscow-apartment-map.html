@@ -20,6 +20,8 @@
       --blue: #2266a8;
       --amber: #a46a13;
       --red: #a83f36;
+      --teal: #0f7f8c;
+      --violet: #7457a8;
     }
 
     * {
@@ -182,12 +184,18 @@
     }
 
     .custom-marker {
+      display: block;
       width: 16px;
       height: 16px;
       border: 2px solid #fff;
       border-radius: 50%;
       box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
       cursor: pointer;
+    }
+
+    .map-point-icon {
+      background: transparent;
+      border: 0;
     }
 
     .custom-marker.focus {
@@ -398,11 +406,98 @@
       margin-top: 22px;
     }
 
+    .ranking {
+      margin-top: 22px;
+    }
+
+    .ranking > h2,
     .complexes > h2 {
       margin: 0 0 10px;
       font-size: 20px;
       line-height: 1.2;
       letter-spacing: 0;
+    }
+
+    .rating-note {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .rating-table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+      background: #fff;
+    }
+
+    .rating-table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .rating-table th,
+    .rating-table td {
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .rating-table th {
+      background: #f7f9fb;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .rating-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .rating-table .rank {
+      width: 42px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .rating-table .score {
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .rating-table .muted {
+      color: var(--muted);
+    }
+
+    .rating-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      border-radius: 6px;
+      padding: 3px 6px;
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .rating-chip.good {
+      background: #e8f3ef;
+      color: var(--green);
+    }
+
+    .rating-chip.warn {
+      background: #fff3dc;
+      color: var(--amber);
+    }
+
+    .rating-chip.risk {
+      background: #f8e9e7;
+      color: var(--red);
     }
 
     .complex-grid {
@@ -489,6 +584,10 @@
         grid-template-columns: 1fr;
       }
 
+      .rating-table {
+        min-width: 820px;
+      }
+
       .real-map {
         height: 520px;
       }
@@ -503,9 +602,11 @@
         <p class="subtitle">Сравнение кандидатов под критерии: до 23 млн, дом 2015+, 35+ м², метро до 20 минут пешком, долгосрочная ликвидность и прописка.</p>
       </div>
       <div class="legend" aria-label="Легенда">
-        <span class="chip"><span class="dot" style="background: var(--green)"></span>Зеленый север</span>
-        <span class="chip"><span class="dot" style="background: var(--blue)"></span>Расширение поиска</span>
-        <span class="chip"><span class="dot" style="background: var(--amber)"></span>Инвест-кластеры</span>
+        <span class="chip"><span class="dot" style="background: var(--green)"></span>Парк / зелень</span>
+        <span class="chip"><span class="dot" style="background: var(--blue)"></span>Практичный бюджет</span>
+        <span class="chip"><span class="dot" style="background: var(--amber)"></span>Транспортный узел</span>
+        <span class="chip"><span class="dot" style="background: var(--teal)"></span>Вода / редевелопмент</span>
+        <span class="chip"><span class="dot" style="background: var(--violet)"></span>Ближе к центру</span>
         <span class="chip"><span class="dot" style="background: var(--red)"></span>Дорого / осторожно</span>
       </div>
     </header>
@@ -535,17 +636,201 @@
 
     <section class="cards">
       <article class="card">
-        <h2>Зеленый Север</h2>
-        <p>Green Park, LIFE, Silver и Союз сильны за счет парков, Ботсада, МЦК и более спокойной среды. Green Park остается самым реалистичным по бюджету.</p>
+        <h2>Парк / Зелень</h2>
+        <p>Green Park, LIFE, Silver, Союз и часть измайловских вариантов сильны за счет парков, МЦК и более спокойной среды. Green Park остается самым реалистичным по бюджету.</p>
       </article>
       <article class="card">
-        <h2>Северное Расширение</h2>
-        <p>Владыкино, Окружная, Верхние Лихоборы и Отрадное дают похожую северную логику, но обычно больше шансов по цене и метражу.</p>
+        <h2>Практичный Бюджет</h2>
+        <p>Владыкино, Окружная, Верхние Лихоборы, Отрадное и Амурский парк дают больше шансов пройти фильтр по цене, метражу и метро.</p>
       </article>
       <article class="card">
-        <h2>Инвест-Кластеры</h2>
-        <p>Измайлово, Богородское, Нижегородская, Лефортово, Текстильщики, Печатники, ЗИЛ и Нагатинская пойма интересны как ставки на транспорт и редевелопмент.</p>
+        <h2>Рост Стоимости</h2>
+        <p>Отдельно смотрим транспортные узлы, waterfront и редевелопмент. Это разные причины роста, поэтому они теперь разведены цветами на карте.</p>
       </article>
+    </section>
+
+    <section class="ranking" aria-label="Рейтинг ЖК">
+      <h2>Рейтинг Цена / Локация / Качество</h2>
+      <p class="rating-note">Итоговый балл рассчитан под твои критерии: локация 40%, цена 35%, качество 25%. Юридическая чистота, конкретный корпус, вид, шум и статус “квартира / апартаменты” проверяются отдельно.</p>
+      <div class="rating-table-wrap">
+        <table class="rating-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ЖК</th>
+              <th>Локация</th>
+              <th>Цена</th>
+              <th>Качество</th>
+              <th>Итог</th>
+              <th>Вывод</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rank">1</td>
+              <td><strong>Ривер Парк Коломенское</strong><br><span class="muted">Нагатинский Затон</span></td>
+              <td><span class="rating-chip good">8.2</span></td>
+              <td><span class="rating-chip good">9.2</span></td>
+              <td><span class="rating-chip good">7.6</span></td>
+              <td class="score">8.4</td>
+              <td>Самый чистый кандидат по бюджету и метражу: 35+ м² часто проходит, метро близко, район у воды.</td>
+            </tr>
+            <tr>
+              <td class="rank">2</td>
+              <td><strong>1-й Измайловский</strong><br><span class="muted">Черкизовская / Гольяново</span></td>
+              <td><span class="rating-chip good">8.5</span></td>
+              <td><span class="rating-chip good">8.0</span></td>
+              <td><span class="rating-chip good">7.5</span></td>
+              <td class="score">8.1</td>
+              <td>Сильный баланс парка, метро/МЦК и цены; это скорее Гольяново/Черкизовская, не классическое Измайлово.</td>
+            </tr>
+            <tr>
+              <td class="rank">3</td>
+              <td><strong>Амурский парк</strong><br><span class="muted">Черкизовская / Локомотив</span></td>
+              <td><span class="rating-chip good">8.4</span></td>
+              <td><span class="rating-chip good">8.4</span></td>
+              <td><span class="rating-chip">6.8</span></td>
+              <td class="score">8.0</td>
+              <td>Практичный бюджетно-транспортный вариант; проще архитектурно, зато сильная ликвидность.</td>
+            </tr>
+            <tr>
+              <td class="rank">4</td>
+              <td><strong>Green Park</strong><br><span class="muted">Останкино / Ботсад</span></td>
+              <td><span class="rating-chip good">8.5</span></td>
+              <td><span class="rating-chip good">7.6</span></td>
+              <td><span class="rating-chip">7.0</span></td>
+              <td class="score">7.7</td>
+              <td>Хороший вход в зеленый север, но метро часто на границе 20 минут, а продукт типовой ПИК.</td>
+            </tr>
+            <tr>
+              <td class="rank">5</td>
+              <td><strong>Преображение</strong><br><span class="muted">Бульвар Рокоссовского</span></td>
+              <td><span class="rating-chip good">8.3</span></td>
+              <td><span class="rating-chip">7.4</span></td>
+              <td><span class="rating-chip">7.0</span></td>
+              <td class="score">7.7</td>
+              <td>Хорошая восточная альтернатива: метро + МЦК + парки, но продукт более массовый.</td>
+            </tr>
+            <tr>
+              <td class="rank">6</td>
+              <td><strong>Руставели 14</strong><br><span class="muted">Бутырская / Фонвизинская</span></td>
+              <td><span class="rating-chip good">8.7</span></td>
+              <td><span class="rating-chip">7.2</span></td>
+              <td><span class="rating-chip">7.0</span></td>
+              <td class="score">7.6</td>
+              <td>Хорошая городская локация ближе к центру; цена лучше, чем выглядела в первой версии рейтинга.</td>
+            </tr>
+            <tr>
+              <td class="rank">7</td>
+              <td><strong>Level Нижегородская</strong><br><span class="muted">Нижегородская</span></td>
+              <td><span class="rating-chip good">8.6</span></td>
+              <td><span class="rating-chip">7.0</span></td>
+              <td><span class="rating-chip">7.2</span></td>
+              <td class="score">7.6</td>
+              <td>Сильный транспортный узел, но окружение жестче: дороги, промки, шум.</td>
+            </tr>
+            <tr>
+              <td class="rank">8</td>
+              <td><strong>Лефортово Парк</strong><br><span class="muted">Лефортово / Авиамоторная</span></td>
+              <td><span class="rating-chip good">8.8</span></td>
+              <td><span class="rating-chip warn">6.5</span></td>
+              <td><span class="rating-chip">7.1</span></td>
+              <td class="score">7.6</td>
+              <td>Ближе к центру и сильнее по аренде; оставляем именно Лефортово Парк, без неподтвержденного “Level Лефортово”.</td>
+            </tr>
+            <tr>
+              <td class="rank">9</td>
+              <td><strong>Адмирал</strong><br><span class="muted">Печатники / Южный порт</span></td>
+              <td><span class="rating-chip">7.4</span></td>
+              <td><span class="rating-chip good">8.0</span></td>
+              <td><span class="rating-chip good">7.8</span></td>
+              <td class="score">7.6</td>
+              <td>Метро и цена лучше, чем казалось; главный риск - ставка на еще формирующийся Южный порт.</td>
+            </tr>
+            <tr>
+              <td class="rank">10</td>
+              <td><strong>Квартал Метроном</strong><br><span class="muted">Метрогородок</span></td>
+              <td><span class="rating-chip">7.1</span></td>
+              <td><span class="rating-chip">7.0</span></td>
+              <td><span class="rating-chip good">8.3</span></td>
+              <td class="score">7.4</td>
+              <td>Качество Брусники сильное, но метро на грани 20 минут; брать только если цена компенсирует локацию.</td>
+            </tr>
+            <tr>
+              <td class="rank">11</td>
+              <td><strong>LIFE-Ботсад</strong><br><span class="muted">Ботсад / Свиблово</span></td>
+              <td><span class="rating-chip good">9.4</span></td>
+              <td><span class="rating-chip risk">5.4</span></td>
+              <td><span class="rating-chip good">8.0</span></td>
+              <td class="score">7.4</td>
+              <td>Сильная локация и ликвидность, но под 23 млн 35+ м² нужно ловить редкий лот.</td>
+            </tr>
+            <tr>
+              <td class="rank">12</td>
+              <td><strong>Voice Towers</strong><br><span class="muted">Текстильщики</span></td>
+              <td><span class="rating-chip">7.6</span></td>
+              <td><span class="rating-chip">7.0</span></td>
+              <td><span class="rating-chip good">7.6</span></td>
+              <td class="score">7.4</td>
+              <td>Выглядит качественнее окружения; район скорее инвестиционный, не “уютный”.</td>
+            </tr>
+            <tr>
+              <td class="rank">13</td>
+              <td><strong>Level Селигерская</strong><br><span class="muted">Селигерская / Верхние Лихоборы</span></td>
+              <td><span class="rating-chip">7.8</span></td>
+              <td><span class="rating-chip risk">6.0</span></td>
+              <td><span class="rating-chip">7.4</span></td>
+              <td class="score">7.3</td>
+              <td>Метро близко, но 35+ м² до 23 млн подтверждается хуже; мониторинг, не основной кандидат.</td>
+            </tr>
+            <tr>
+              <td class="rank">14</td>
+              <td><strong>NOW</strong><br><span class="muted">Нагатинская пойма</span></td>
+              <td><span class="rating-chip">7.8</span></td>
+              <td><span class="rating-chip warn">6.5</span></td>
+              <td><span class="rating-chip good">8.0</span></td>
+              <td class="score">7.3</td>
+              <td>Может пройти по цене на 35+ м², но нужно строго отделять квартиры от апартаментов.</td>
+            </tr>
+            <tr>
+              <td class="rank">15</td>
+              <td><strong>ЗИЛАРТ</strong><br><span class="muted">ЗИЛ / Даниловский</span></td>
+              <td><span class="rating-chip good">8.5</span></td>
+              <td><span class="rating-chip risk">5.4</span></td>
+              <td><span class="rating-chip good">8.2</span></td>
+              <td class="score">7.2</td>
+              <td>Зрелый и ликвидный редевелопмент, но в бюджете 23 млн часто придется жертвовать площадью.</td>
+            </tr>
+            <tr>
+              <td class="rank">16</td>
+              <td><strong>Шагал</strong><br><span class="muted">ЗИЛ-Юг</span></td>
+              <td><span class="rating-chip good">8.0</span></td>
+              <td><span class="rating-chip risk">5.8</span></td>
+              <td><span class="rating-chip good">8.1</span></td>
+              <td class="score">7.2</td>
+              <td>Хороший будущий квартал у воды, но 35+ м² до 23 млн требует точечной проверки планировок и акций.</td>
+            </tr>
+            <tr>
+              <td class="rank">17</td>
+              <td><strong>Silver</strong><br><span class="muted">Свиблово</span></td>
+              <td><span class="rating-chip good">8.9</span></td>
+              <td><span class="rating-chip risk">5.5</span></td>
+              <td><span class="rating-chip">7.4</span></td>
+              <td class="score">7.1</td>
+              <td>Локация сильная, но цена и риск апартаментов снижают место в рейтинге.</td>
+            </tr>
+            <tr>
+              <td class="rank">18</td>
+              <td><strong>Союз</strong><br><span class="muted">Ростокино / Ботсад</span></td>
+              <td><span class="rating-chip good">9.3</span></td>
+              <td><span class="rating-chip risk">4.2</span></td>
+              <td><span class="rating-chip good">8.8</span></td>
+              <td class="score">7.1</td>
+              <td>Качественный и сильный по месту, но почти не попадает в бюджет 23 млн при площади 35+ м².</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="complexes" aria-label="Как выглядят ЖК">
@@ -646,30 +931,30 @@
   ></script>
   <script>
     const points = [
-      { name: "Green Park", note: "лучше всего под бюджет", lat: 55.8505, lon: 37.6277, type: "focus", dx: 12, dy: -16 },
-      { name: "LIFE-Ботсад", note: "качественно, дорого", lat: 55.8528, lon: 37.6388, type: "focus", dx: 12, dy: 20 },
+      { name: "Green Park", note: "парк, бюджетнее Ботсада", lat: 55.8505, lon: 37.6277, type: "park", dx: 12, dy: -16 },
+      { name: "LIFE-Ботсад", note: "парк, качественно, дорого", lat: 55.8528, lon: 37.6388, type: "park", dx: 12, dy: 20 },
       { name: "Silver", note: "проверять статус: квартира/апарт", lat: 55.8480, lon: 37.6470, type: "risk", dx: 12, dy: -12 },
       { name: "Союз", note: "премиум, бюджет не сходится", lat: 55.8375, lon: 37.6472, type: "risk", dx: 12, dy: 18 },
-      { name: "Ботанический сад", note: "ориентир северного кластера", lat: 55.8456, lon: 37.6383, type: "focus", dx: -128, dy: 4 },
-      { name: "Свиблово", note: "зеленая альтернатива", lat: 55.8552, lon: 37.6535, type: "similar", dx: 12, dy: 6 },
-      { name: "Владыкино", note: "МЦК, метро, дешевле Ботсада", lat: 55.8473, lon: 37.5898, type: "similar", dx: -168, dy: -12 },
-      { name: "Окружная", note: "МЦК + МЦД", lat: 55.8475, lon: 37.5717, type: "similar", dx: -144, dy: 18 },
-      { name: "Верхние Лихоборы", note: "северное расширение", lat: 55.8566, lon: 37.5610, type: "similar", dx: -168, dy: -10 },
-      { name: "Отрадное", note: "больше шансов до 20 млн", lat: 55.8633, lon: 37.6047, type: "similar", dx: -70, dy: -18 },
-      { name: "Преображение", note: "Бульвар Рокоссовского / Богородское", lat: 55.8140, lon: 37.7342, type: "invest", dx: 12, dy: 2 },
-      { name: "1-й Измайловский", note: "Черкизовская / Измайлово", lat: 55.8038, lon: 37.7448, type: "invest", dx: 12, dy: 22 },
-      { name: "Амурский парк", note: "Черкизовская / Локомотив", lat: 55.8048, lon: 37.7560, type: "invest", dx: 12, dy: 44 },
-      { name: "Квартал Метроном", note: "Метрогородок / Тагильская", lat: 55.8177, lon: 37.7406, type: "invest", dx: 12, dy: -28 },
-      { name: "Руставели 14", note: "Бутырская / Фонвизинская", lat: 55.8128, lon: 37.5879, type: "similar", dx: -124, dy: 24 },
-      { name: "Преображенская ветка", note: "искать точечно, новостроек меньше", lat: 55.7963, lon: 37.7151, type: "invest", dx: 12, dy: -12 },
-      { name: "Level Нижегородская", note: "Нижегородская, транспортный узел", lat: 55.7321, lon: 37.7283, type: "invest", dx: 12, dy: -14 },
-      { name: "Лефортово Парк / Level", note: "Лефортово-Авиамоторная", lat: 55.7644, lon: 37.7054, type: "invest", dx: 12, dy: 16 },
-      { name: "Voice Towers", note: "Текстильщики / Новохохловская", lat: 55.7177, lon: 37.7310, type: "invest", dx: 12, dy: -14 },
-      { name: "Адмирал", note: "Печатники / Южный порт", lat: 55.6926, lon: 37.7284, type: "invest", dx: 12, dy: -14 },
-      { name: "ЗИЛАРТ", note: "ЗИЛ, архитектурный квартал", lat: 55.7009, lon: 37.6436, type: "invest", dx: -96, dy: -16 },
-      { name: "Шагал", note: "ЗИЛ-Юг, новый квартал", lat: 55.6944, lon: 37.6438, type: "invest", dx: -74, dy: 20 },
-      { name: "NOW", note: "Нагатинская пойма", lat: 55.6920, lon: 37.6700, type: "invest", dx: 12, dy: -12 },
-      { name: "Ривер Парк", note: "Нагатинский Затон", lat: 55.6849, lon: 37.6865, type: "invest", dx: 12, dy: 18 }
+      { name: "Ботанический сад", note: "ориентир северного кластера", lat: 55.8456, lon: 37.6383, type: "park", dx: -128, dy: 4 },
+      { name: "Свиблово", note: "зеленая альтернатива", lat: 55.8552, lon: 37.6535, type: "park", dx: 12, dy: 6 },
+      { name: "Владыкино", note: "метро + МЦК, дешевле", lat: 55.8473, lon: 37.5898, type: "budget", dx: -168, dy: -12 },
+      { name: "Окружная", note: "МЦК + МЦД", lat: 55.8475, lon: 37.5717, type: "budget", dx: -144, dy: 18 },
+      { name: "Верхние Лихоборы", note: "северное расширение", lat: 55.8566, lon: 37.5610, type: "budget", dx: -168, dy: -10 },
+      { name: "Отрадное", note: "больше шансов по бюджету", lat: 55.8633, lon: 37.6047, type: "budget", dx: -70, dy: -18 },
+      { name: "Преображение", note: "метро + МЦК + парк", lat: 55.8140, lon: 37.7342, type: "park", dx: 12, dy: 2 },
+      { name: "1-й Измайловский", note: "парк + транспорт", lat: 55.8038, lon: 37.7448, type: "park", dx: 12, dy: 22 },
+      { name: "Амурский парк", note: "практичный транспорт", lat: 55.8048, lon: 37.7560, type: "budget", dx: 12, dy: 44 },
+      { name: "Квартал Метроном", note: "архитектура + парк", lat: 55.8177, lon: 37.7406, type: "park", dx: 12, dy: -28 },
+      { name: "Руставели 14", note: "ближе к центру", lat: 55.8128, lon: 37.5879, type: "central", dx: -124, dy: 24 },
+      { name: "Преображенская ветка", note: "городская среда", lat: 55.7963, lon: 37.7151, type: "central", dx: 12, dy: -12 },
+      { name: "Level Нижегородская", note: "транспортный узел", lat: 55.7321, lon: 37.7283, type: "hub", dx: 12, dy: -14 },
+      { name: "Лефортово Парк / Level", note: "транспорт + ближе к центру", lat: 55.7644, lon: 37.7054, type: "central", dx: 12, dy: 16 },
+      { name: "Voice Towers", note: "транспортный узел", lat: 55.7177, lon: 37.7310, type: "hub", dx: 12, dy: -14 },
+      { name: "Адмирал", note: "Южный порт, редевелопмент", lat: 55.6926, lon: 37.7284, type: "water", dx: 12, dy: -14 },
+      { name: "ЗИЛАРТ", note: "ЗИЛ, редевелопмент", lat: 55.7009, lon: 37.6436, type: "water", dx: -96, dy: -16 },
+      { name: "Шагал", note: "ЗИЛ-Юг, waterfront", lat: 55.6944, lon: 37.6438, type: "water", dx: -74, dy: 20 },
+      { name: "NOW", note: "Нагатинская пойма", lat: 55.6920, lon: 37.6700, type: "water", dx: 12, dy: -12 },
+      { name: "Ривер Парк", note: "Нагатинский Затон", lat: 55.6849, lon: 37.6865, type: "water", dx: 12, dy: 18 }
     ];
 
     const bounds = {
@@ -683,7 +968,12 @@
       focus: "#207a5f",
       similar: "#2266a8",
       invest: "#a46a13",
-      risk: "#a83f36"
+      risk: "#a83f36",
+      park: "#207a5f",
+      budget: "#2266a8",
+      hub: "#a46a13",
+      water: "#0f7f8c",
+      central: "#7457a8"
     };
 
     const avitoQueries = {
@@ -728,7 +1018,8 @@
       for (const point of points) {
         const marker = L.marker([point.lat, point.lon], {
           icon: L.divIcon({
-            className: `custom-marker ${point.type}`,
+            className: "map-point-icon",
+            html: `<span class="custom-marker" style="background:${colors[point.type]}"></span>`,
             iconSize: [16, 16],
             iconAnchor: [8, 8],
             popupAnchor: [0, -8]
